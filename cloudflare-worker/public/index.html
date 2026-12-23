@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090711">
+<title>NYT CLAW | Fortnite Solo Tournament</title>
+<style>
+:root{color-scheme:dark;--bg:#090711;--panel:#151124;--purple:#9d65ff;--pink:#e6b7ff;--muted:#b8b1c8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#25143f 0,#090711 55%);color:#fff;font:16px/1.55 Arial,sans-serif}
+main{max-width:900px;margin:auto;padding:28px 18px 60px}.hero{text-align:center;padding:34px 10px}
+.logo{font-weight:1000;letter-spacing:5px;font-size:clamp(38px,9vw,68px);text-shadow:0 0 28px #a45cff}
+.tag{color:var(--pink);letter-spacing:3px;text-transform:uppercase;font-size:12px}
+h1,h2{line-height:1.15}h2{color:var(--pink)}.panel{background:#151124eF;border:1px solid #6d4a9a;border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 12px 40px #0006}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.stat{background:#211a34;border-radius:12px;padding:14px;text-align:center}.stat b{display:block;font-size:22px;color:#d8b6ff}
+.prizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.prize{padding:15px;border:1px solid #584075;border-radius:12px;text-align:center}
+label{display:block;margin:13px 0 6px;color:#ded6ee}input,select{width:100%;padding:13px;border:1px solid #66527f;border-radius:9px;background:#0d0a17;color:#fff;font-size:16px}
+button,.btn{display:inline-block;background:linear-gradient(90deg,#743bd2,#b05dff);border:0;border-radius:10px;padding:14px 20px;color:#fff;font-weight:bold;font-size:16px;cursor:pointer;text-decoration:none}
+button{width:100%;margin-top:16px}.muted{color:var(--muted);font-size:14px}.countdown{font-size:26px;font-weight:bold;color:#e0c2ff;text-align:center}.notice{padding:12px;border-radius:9px;background:#2b2140;color:#e8d9ff;margin-top:12px;display:none}
+a{color:#d7b4ff}footer{text-align:center;color:var(--muted);margin-top:30px}
+</style></head>
+<body><main>
+<header class="hero"><div class="tag">The battle begins</div><div class="logo">NYT CLAW</div><h1>FORTNITE SOLO TOURNAMENT</h1><p class="muted">Five matches. One champion. Bring your best game.</p></header>
+<section class="panel"><h2>Event details</h2><div class="grid">
+<div class="stat"><span>Date</span><b>27 DEC 2026</b></div><div class="stat"><span>Start time</span><b>2:00 PM GMT</b></div><div class="stat"><span>Entry fee</span><b>GH₵30</b></div><div class="stat"><span>Player limit</span><b>50</b></div><div class="stat"><span>Format</span><b>5 Matches</b></div></div>
+<h2>Countdown</h2><div class="countdown" id="countdown">Loading…</div></section>
+<section class="panel"><h2>Prizes</h2><div class="prizes"><div class="prize"><div>🥇 1st Place</div><h2>4,500 V-Bucks</h2></div><div class="prize"><div>🥈 2nd Place</div><h2>2,400 V-Bucks</h2></div><div class="prize"><div>🥉 3rd Place</div><h2>Mystery Prize</h2></div></div><p class="muted">The winner is the player with the highest total points across all five matches.</p></section>
+<section class="panel"><h2>Payment details</h2><p><b>Recipient:</b> Recipient Name</p><p><b>MTN MoMo:</b> 0XXXXXXXXX</p><p><b>Telecel Cash:</b> 0XXXXXXXXX</p><p class="muted">Pay the GH₵30 entry fee, then complete the form below with your transaction reference. Your entry remains pending until payment is manually verified.</p></section>
+<section class="panel"><h2>Register now</h2><form id="registerForm">
+<label for="username">Fortnite username (Epic display name)</label><input id="username" name="username" maxlength="40" required placeholder="Your Fortnite username">
+<label for="paymentMethod">Payment method</label><select id="paymentMethod" required><option value="">Choose payment method</option><option>MTN MoMo</option><option>Telecel Cash</option></select>
+<label for="reference">Payment transaction reference</label><input id="reference" maxlength="80" required placeholder="Enter transaction reference">
+<button type="submit">Submit registration</button><div class="notice" id="message" role="status"></div>
+</form><p class="muted">Submitting this form saves your registration. It does not automatically verify payment.</p></section>
+<section class="panel"><h2>Need help?</h2><p>Contact tournament support on WhatsApp.</p><a class="btn" href="https://wa.me/233XXXXXXXXX" target="_blank" rel="noopener">WhatsApp support</a></section>
+<footer>© 2026 NYT CLAW Tournament · <a href="/admin">Admin</a></footer>
+</main>
+<script>
+const target = new Date("2026-12-27T14:00:00Z").getTime();
+function tick(){const d=target-Date.now();const el=document.getElementById("countdown");if(d<=0){el.textContent="Tournament time!";return;}const days=Math.floor(d/86400000),hours=Math.floor(d%86400000/3600000),mins=Math.floor(d%3600000/60000),secs=Math.floor(d%60000/1000);el.textContent=`${days}d ${hours}h ${mins}m ${secs}s`;}
+tick();setInterval(tick,1000);
+document.getElementById("registerForm").addEventListener("submit",async e=>{
+ e.preventDefault();const msg=document.getElementById("message");msg.style.display="block";msg.textContent="Submitting…";
+ const payload={username:document.getElementById("username").value,paymentMethod:document.getElementById("paymentMethod").value,reference:document.getElementById("reference").value};
+ try{const r=await fetch("/api/register",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});const data=await r.json();if(!r.ok)throw new Error(data.error||"Registration failed.");msg.textContent=data.message||"Registration saved.";if(r.ok)e.target.reset();}
+ catch(err){msg.textContent=err.message;}
+});
+</script></body></html>
