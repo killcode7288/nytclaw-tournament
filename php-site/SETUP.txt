@@ -1,0 +1,49 @@
+NYT CLAW TOURNAMENT SITE: HOW TO SET IT UP
+
+You need web hosting with PHP 7.4 or newer (almost all cPanel hosting has it),
+or XAMPP to try it on your own computer. Hosts that only serve plain HTML files,
+such as GitHub Pages or Netlify, cannot run this.
+
+
+PUT IT ONLINE
+
+1. Open config.php in a text editor. Change setup_code to something only you
+   know. Check the date, prizes, rules and payment numbers.
+2. Upload everything inside the "nytclaw" folder to public_html on your hosting.
+   Include the hidden .htaccess files in "includes" and "data".
+   (With XAMPP: copy the whole "nytclaw" folder into "htdocs" and open
+   http://localhost/nytclaw/)
+3. Open yoursite.com/admin/ and type your setup code. Choose your admin username
+   and password. That page locks itself afterwards.
+4. Turn on HTTPS (SSL) in your hosting panel before sharing the link, so your
+   password and the players' details are protected.
+5. Check that yoursite.com/data/ and yoursite.com/includes/ show "Forbidden".
+   If they do not, ask your host to block those two folders.
+
+
+RUN THE TOURNAMENT
+
+- Each new entry starts as Pending. Match its transaction reference with your
+  MoMo or Telecel Cash messages, then press Approve or Reject.
+- Pending and approved entries hold a place. Rejecting an entry opens its place
+  again, but its transaction reference still cannot be reused.
+- Registration closes by itself at 50 players, or when the start time arrives.
+- Players can see their own status under "Check your entry".
+
+
+DATABASE
+
+It works straight away with SQLite, a single file created in the "data" folder.
+Download that file now and then as a backup.
+If you see "could not reach its database", make the "data" folder writable
+(permission 755, or 775 on some hosts).
+
+To use MySQL: create an empty database and user in your hosting panel, then in
+config.php set driver to mysql and fill in the name, username and password.
+The tables are created for you.
+
+
+FORGOT THE ADMIN PASSWORD
+
+In config.php set allow_password_reset to true, open yoursite.com/admin/setup.php,
+choose a new login, then set it back to false. Registrations are kept.
